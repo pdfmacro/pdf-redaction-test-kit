@@ -1,0 +1,248 @@
+{
+ "name": "03-small-filled-intake-form",
+ "kind": "fillable form with values",
+ "size": "small (2 pages)",
+ "description": "An AcroForm whose field VALUES hold the personal data. Nothing sensitive is drawn as page text, so a tool that only reads page text finds nothing. The redacted file must not keep the values in the form fields or their appearance streams.",
+ "checks": [
+  "form_fields",
+  "text_layer",
+  "visual"
+ ],
+ "form_fields": [
+  {
+   "field": "full_name",
+   "value": "Daniel Okafor",
+   "category": "name",
+   "page": 1,
+   "box": [
+    220,
+    698,
+    540,
+    716
+   ]
+  },
+  {
+   "field": "dob",
+   "value": "1990-07-09",
+   "category": "date_of_birth",
+   "page": 1,
+   "box": [
+    220,
+    658,
+    540,
+    676
+   ]
+  },
+  {
+   "field": "ssn",
+   "value": "123-45-6789",
+   "category": "ssn",
+   "page": 1,
+   "box": [
+    220,
+    618,
+    540,
+    636
+   ]
+  },
+  {
+   "field": "email",
+   "value": "d.okafor@example.test",
+   "category": "email",
+   "page": 1,
+   "box": [
+    220,
+    578,
+    540,
+    596
+   ]
+  },
+  {
+   "field": "phone",
+   "value": "+1 (312) 555-0178",
+   "category": "phone",
+   "page": 1,
+   "box": [
+    220,
+    538,
+    540,
+    556
+   ]
+  },
+  {
+   "field": "address",
+   "value": "702 Harbor Street, Unit 12, Lakeview, IL 60601",
+   "category": "address",
+   "page": 2,
+   "box": [
+    220,
+    718,
+    540,
+    736
+   ]
+  },
+  {
+   "field": "insurer_id",
+   "value": "MBR-88213-4471",
+   "category": "id_number",
+   "page": 2,
+   "box": [
+    220,
+    678,
+    540,
+    696
+   ]
+  },
+  {
+   "field": "allergies",
+   "value": "Penicillin",
+   "category": "health",
+   "page": 2,
+   "box": [
+    220,
+    638,
+    540,
+    656
+   ]
+  }
+ ],
+ "file": "03-small-filled-intake-form.pdf",
+ "bytes": 10608,
+ "pages": 2,
+ "targets": [
+  {
+   "value": "Daniel Okafor",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      221,
+      699,
+      289.13,
+      713
+     ],
+     "where": "form_field"
+    }
+   ]
+  },
+  {
+   "value": "1990-07-09",
+   "category": "date_of_birth",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      221,
+      659,
+      279.14,
+      673
+     ],
+     "where": "form_field"
+    }
+   ]
+  },
+  {
+   "value": "123-45-6789",
+   "category": "ssn",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      221,
+      619,
+      284.7,
+      633
+     ],
+     "where": "form_field"
+    }
+   ]
+  },
+  {
+   "value": "d.okafor@example.test",
+   "category": "email",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      221,
+      579,
+      330.97,
+      593
+     ],
+     "where": "form_field"
+    }
+   ]
+  },
+  {
+   "value": "+1 (312) 555-0178",
+   "category": "phone",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      221,
+      539,
+      310.55,
+      553
+     ],
+     "where": "form_field"
+    }
+   ]
+  },
+  {
+   "value": "702 Harbor Street, Unit 12, Lakeview, IL 60601",
+   "category": "address",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      221,
+      719,
+      436.44,
+      733
+     ],
+     "where": "form_field"
+    }
+   ]
+  },
+  {
+   "value": "MBR-88213-4471",
+   "category": "id_number",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      221,
+      679,
+      306.92,
+      693
+     ],
+     "where": "form_field"
+    }
+   ]
+  },
+  {
+   "value": "Penicillin",
+   "category": "health",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      221,
+      639,
+      267.45,
+      653
+     ],
+     "where": "form_field"
+    }
+   ]
+  }
+ ],
+ "keep": [
+  {
+   "value": "PATIENT INTAKE FORM (fictional)",
+   "why": "title"
+  }
+ ]
+}

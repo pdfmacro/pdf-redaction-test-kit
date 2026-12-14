@@ -1,0 +1,111 @@
+{
+ "name": "07-small-invoice-unicode-font",
+ "kind": "invoice, embedded subset TrueType font, accented names",
+ "size": "small (2 pages)",
+ "description": "Text drawn with an embedded, subset TrueType font (Identity-H style encoding), so values cannot be found by searching the raw content stream as plain text. Names carry accents.",
+ "checks": [
+  "text_layer",
+  "visual"
+ ],
+ "file": "07-small-invoice-unicode-font.pdf",
+ "bytes": 47258,
+ "pages": 2,
+ "targets": [
+  {
+   "value": "Jos\u00e9 M\u00fcller-\u00d8stergaard",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      88.46,
+      717.58,
+      214.22,
+      728.58
+     ]
+    }
+   ]
+  },
+  {
+   "value": "Zo\u00eb \u00d1\u00fa\u00f1ez",
+   "category": "name",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      116.81,
+      355.8,
+      170.66,
+      365.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "\u0141ukasz Wi\u015bniewski",
+   "category": "name",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      195.83,
+      355.8,
+      288.45,
+      365.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "DE89 3704 0044 0532 0130 00",
+   "category": "iban",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      115.15,
+      685.8,
+      272.31,
+      695.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "DE-813495602",
+   "category": "tax_id",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      117.35,
+      669.8,
+      192.24,
+      679.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "Jos\u00e9.M\u00fcller@example.test",
+   "category": "email",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      84.29,
+      701.8,
+      214.29,
+      711.8
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": [
+  {
+   "value": "Invoice INV-2026-0417",
+   "why": "invoice number, business record"
+  }
+ ]
+}

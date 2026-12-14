@@ -1,0 +1,195 @@
+{
+ "name": "06-medium-newsletter-links-rotated",
+ "kind": "two columns, small text, rotated page, links, metadata",
+ "size": "medium (4 pages)",
+ "description": "Two-column layout with 7 pt text, a landscape page stored with /Rotate 90, link annotations (one private URL that must go, one public URL that must stay), and personal data in the document metadata.",
+ "checks": [
+  "text_layer",
+  "content_streams",
+  "visual",
+  "links",
+  "metadata"
+ ],
+ "links": {
+  "remove": [
+   "https://portal.example.test/members/88213?token=ab12cd34"
+  ],
+  "keep": [
+   "https://www.example.org/events"
+  ]
+ },
+ "rotated_pages": {
+  "4": 90
+ },
+ "metadata_targets": [
+  "Priya Raman",
+  "priya.raman@example.test"
+ ],
+ "file": "06-medium-newsletter-links-rotated.pdf",
+ "bytes": 4443,
+ "pages": 4,
+ "targets": [
+  {
+   "value": "Priya Raman",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      221.7,
+      681.21,
+      262.15,
+      688.21
+     ]
+    },
+    {
+     "page": 1,
+     "box": [
+      158.28,
+      615.06,
+      198.73,
+      622.06
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      342.85,
+      671.76,
+      383.3,
+      678.76
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      465.81,
+      615.06,
+      506.27,
+      622.06
+     ]
+    },
+    {
+     "page": 4,
+     "box": [
+      71.12,
+      667.8,
+      128.91,
+      677.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "priya.raman@example.test",
+   "category": "email",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      84.75,
+      671.76,
+      168.49,
+      678.76
+     ]
+    },
+    {
+     "page": 1,
+     "box": [
+      40.0,
+      605.61,
+      123.74,
+      612.61
+     ]
+    }
+   ]
+  },
+  {
+   "value": "(415) 555-0193",
+   "category": "phone",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      178.61,
+      671.76,
+      226.47,
+      678.76
+     ]
+    },
+    {
+     "page": 1,
+     "box": [
+      133.86,
+      605.61,
+      181.71,
+      612.61
+     ]
+    },
+    {
+     "page": 4,
+     "box": [
+      144.47,
+      667.8,
+      212.84,
+      677.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "Elena Kovacs",
+   "category": "name",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      438.17,
+      681.21,
+      480.97,
+      688.21
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      316.0,
+      615.06,
+      358.8,
+      622.06
+     ]
+    },
+    {
+     "page": 4,
+     "box": [
+      71.12,
+      649.8,
+      132.26,
+      659.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "https://portal.example.test/members/88213?token=ab12cd34",
+   "category": "private_url",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      112.92,
+      118.24,
+      328.37,
+      126.24
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": [
+  {
+   "value": "https://www.example.org/events",
+   "why": "public link, must stay clickable"
+  }
+ ]
+}

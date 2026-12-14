@@ -1,0 +1,47 @@
+{
+ "name": "11-small-hidden-places",
+ "kind": "comments, bookmarks, attachment, XMP, hidden text",
+ "size": "small (2 pages)",
+ "description": "Personal data hidden outside the visible text: a sticky-note comment, a bookmark title, an attached file, XMP metadata, white-on-white text, and text under an image. The page shows the name once, plainly.",
+ "checks": [
+  "text_layer",
+  "content_streams",
+  "visual",
+  "annotations",
+  "outline",
+  "attachments",
+  "metadata"
+ ],
+ "hidden": {
+  "white_text": "SSN 078-05-1120",
+  "text_under_image": "(202) 555-0147",
+  "comment": "Call Morgan Avery on (202) 555-0147",
+  "bookmark": "Notes about Morgan Avery",
+  "attachment": "roster.csv",
+  "xmp": [
+   "Morgan Avery",
+   "morgan.avery@example.test"
+  ]
+ },
+ "file": "11-small-hidden-places.pdf",
+ "bytes": 4263,
+ "pages": 2,
+ "targets": [
+  {
+   "value": "Morgan Avery",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      136.2,
+      687.58,
+      204.66,
+      698.58
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": []
+}

@@ -1,0 +1,55 @@
+{
+ "name": "12-small-negative-control",
+ "kind": "lookalike data that is NOT sensitive",
+ "size": "small (2 pages)",
+ "description": "A product catalogue full of numbers that look like personal data but are not: part numbers, public helpline numbers, event dates, a company address, ISBNs. A good tool flags nothing here, or only low-confidence items for review. Any redaction is a false positive.",
+ "checks": [
+  "false_positives"
+ ],
+ "file": "12-small-negative-control.pdf",
+ "bytes": 3018,
+ "pages": 2,
+ "targets": [],
+ "keep": [
+  {
+   "value": "SKU 4111-1111-1111-11",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Part AB-123-45-6789",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Model 078-05-11",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "ISBN 978-0-306-40615-7",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Helpline 1-800-555-0100",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Launch date 14 February 2027",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Fictional Gadgets Inc., 1 Industry Way, Springfield",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Order code CUST-SAMPLE-0001",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Firmware v12.3.4567",
+   "why": "lookalike, not personal"
+  },
+  {
+   "value": "Lot 2026-11-03-A",
+   "why": "lookalike, not personal"
+  }
+ ]
+}

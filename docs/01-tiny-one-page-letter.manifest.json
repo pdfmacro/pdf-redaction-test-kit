@@ -1,0 +1,101 @@
+{
+ "name": "01-tiny-one-page-letter",
+ "kind": "letter, plain prose",
+ "size": "tiny (1 page)",
+ "description": "A one-page letter. Sensitive values sit inside sentences, with no labels.",
+ "checks": [
+  "text_layer",
+  "content_streams",
+  "visual"
+ ],
+ "file": "01-tiny-one-page-letter.pdf",
+ "bytes": 2095,
+ "pages": 1,
+ "targets": [
+  {
+   "value": "Priya Raman",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      96.45,
+      667.8,
+      154.24,
+      677.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "priya.raman@example.test",
+   "category": "email",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      156.48,
+      619.3,
+      276.11,
+      629.3
+     ]
+    }
+   ]
+  },
+  {
+   "value": "(415) 555-0193",
+   "category": "phone",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      361.69,
+      619.3,
+      430.06,
+      629.3
+     ]
+    }
+   ]
+  },
+  {
+   "value": "19 Willow Bend Road, Ashby, OR 97001",
+   "category": "address",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      72.0,
+      632.8,
+      252.08,
+      642.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "219-09-9999",
+   "category": "ssn",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      439.37,
+      584.3,
+      496.07,
+      594.3
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": [
+  {
+   "value": "Ashby Community Clinic",
+   "why": "organisation sending the letter, public"
+  },
+  {
+   "value": "2 December 2026",
+   "why": "letter date"
+  }
+ ]
+}

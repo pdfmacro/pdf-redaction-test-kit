@@ -1,0 +1,659 @@
+{
+ "name": "02-small-bank-statement",
+ "kind": "bank statement, tables",
+ "size": "small (3 pages)",
+ "description": "Statement with a header block, a transactions table on every page, and the account number repeated in each page header.",
+ "checks": [
+  "text_layer",
+  "content_streams",
+  "visual"
+ ],
+ "file": "02-small-bank-statement.pdf",
+ "bytes": 5138,
+ "pages": 3,
+ "targets": [
+  {
+   "value": "Morgan Avery",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      40.0,
+      697.58,
+      113.35,
+      708.58
+     ]
+    }
+   ]
+  },
+  {
+   "value": "4827 Cedar Loop, Apt 6B, Fairview, NY 10018",
+   "category": "address",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      40.0,
+      683.8,
+      245.66,
+      693.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "ACCT-0091-7734-6620",
+   "category": "account_number",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      75.02,
+      732.02,
+      168.56,
+      741.02
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      75.02,
+      732.02,
+      168.56,
+      741.02
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      75.02,
+      732.02,
+      168.56,
+      741.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "021000021",
+   "category": "routing_number",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      406.7,
+      697.8,
+      456.74,
+      707.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "GB33 BUKB 2020 1555 5555 55",
+   "category": "iban",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      358.9,
+      683.8,
+      503.44,
+      693.8
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200100",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      608.02,
+      521.02,
+      617.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200137",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      588.02,
+      521.02,
+      597.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200174",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      568.02,
+      521.02,
+      577.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200211",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      548.02,
+      521.02,
+      557.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200248",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      528.02,
+      521.02,
+      537.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200285",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      508.02,
+      521.02,
+      517.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200322",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      488.02,
+      521.02,
+      497.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200359",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      468.02,
+      521.02,
+      477.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200396",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      448.02,
+      521.02,
+      457.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200433",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      428.02,
+      521.02,
+      437.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200470",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      408.02,
+      521.02,
+      417.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200507",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      470.0,
+      388.02,
+      521.02,
+      397.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200544",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      678.02,
+      521.02,
+      687.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200581",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      658.02,
+      521.02,
+      667.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200618",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      638.02,
+      521.02,
+      647.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200655",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      618.02,
+      521.02,
+      627.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200692",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      598.02,
+      521.02,
+      607.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200729",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      578.02,
+      521.02,
+      587.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200766",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      558.02,
+      521.02,
+      567.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200803",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      538.02,
+      521.02,
+      547.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200840",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      518.02,
+      521.02,
+      527.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200877",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      498.02,
+      521.02,
+      507.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200914",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      478.02,
+      521.02,
+      487.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200951",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      470.0,
+      458.02,
+      521.02,
+      467.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-200988",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      678.02,
+      521.02,
+      687.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201025",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      658.02,
+      521.02,
+      667.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201062",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      638.02,
+      521.02,
+      647.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201099",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      618.02,
+      521.02,
+      627.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201136",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      598.02,
+      521.02,
+      607.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201173",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      578.02,
+      521.02,
+      587.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201210",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      558.02,
+      521.02,
+      567.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201247",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      538.02,
+      521.02,
+      547.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201284",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      518.02,
+      521.02,
+      527.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201321",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      498.02,
+      521.02,
+      507.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201358",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      478.02,
+      521.02,
+      487.02
+     ]
+    }
+   ]
+  },
+  {
+   "value": "TXN-201395",
+   "category": "transaction_reference",
+   "places": [
+    {
+     "page": 3,
+     "box": [
+      470.0,
+      458.02,
+      521.02,
+      467.02
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": [
+  {
+   "value": "Opening balance",
+   "why": "label"
+  },
+  {
+   "value": "Grocery store",
+   "why": "merchant, public"
+  }
+ ]
+}

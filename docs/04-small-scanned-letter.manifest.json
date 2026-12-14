@@ -1,0 +1,268 @@
+{
+ "name": "04-small-scanned-letter",
+ "kind": "scanned, image only (no text layer)",
+ "size": "small (3 pages)",
+ "description": "A typed letter scanned at 200 DPI with blur and speckle. There is no text layer: detection needs OCR, and redaction must change the pixels.",
+ "checks": [
+  "ocr_text",
+  "visual"
+ ],
+ "scanned": true,
+ "file": "04-small-scanned-letter.pdf",
+ "bytes": 852261,
+ "pages": 3,
+ "targets": [
+  {
+   "value": "Elena Kovacs",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      138.32,
+      687.36,
+      204.64,
+      699.36
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      138.32,
+      687.36,
+      204.64,
+      699.36
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      138.32,
+      687.36,
+      204.64,
+      699.36
+     ]
+    }
+   ]
+  },
+  {
+   "value": "29 August 1968",
+   "category": "date_of_birth",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      235.63,
+      687.36,
+      312.3,
+      699.36
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      235.63,
+      687.36,
+      312.3,
+      699.36
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      235.63,
+      687.36,
+      312.3,
+      699.36
+     ]
+    }
+   ]
+  },
+  {
+   "value": "elena.kovacs@example.test",
+   "category": "email",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      147.66,
+      644.96,
+      280.68,
+      656.96
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      147.66,
+      644.96,
+      280.68,
+      656.96
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      147.66,
+      644.96,
+      280.68,
+      656.96
+     ]
+    }
+   ]
+  },
+  {
+   "value": "(617) 555-0122",
+   "category": "phone",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      354.0,
+      644.96,
+      428.99,
+      656.96
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      354.0,
+      644.96,
+      428.99,
+      656.96
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      354.0,
+      644.96,
+      428.99,
+      656.96
+     ]
+    }
+   ]
+  },
+  {
+   "value": "88 Orchard Hill Lane, Brookfield, MA 02101",
+   "category": "address",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      134.32,
+      661.16,
+      353.62,
+      673.16
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      134.32,
+      661.16,
+      353.62,
+      673.16
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      134.32,
+      661.16,
+      353.62,
+      673.16
+     ]
+    }
+   ]
+  },
+  {
+   "value": "078-05-1121",
+   "category": "ssn",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      117.0,
+      628.76,
+      178.99,
+      640.76
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      117.0,
+      628.76,
+      178.99,
+      640.76
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      117.0,
+      628.76,
+      178.99,
+      640.76
+     ]
+    }
+   ]
+  },
+  {
+   "value": "ACCT-3302-9918-4470",
+   "category": "account_number",
+   "places": [
+    {
+     "page": 2,
+     "box": [
+      234.65,
+      602.56,
+      350.64,
+      614.56
+     ]
+    }
+   ]
+  },
+  {
+   "value": "LX-55190-22",
+   "category": "id_number",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      351.97,
+      687.36,
+      417.96,
+      699.36
+     ]
+    },
+    {
+     "page": 2,
+     "box": [
+      351.97,
+      687.36,
+      417.96,
+      699.36
+     ]
+    },
+    {
+     "page": 3,
+     "box": [
+      351.97,
+      687.36,
+      417.96,
+      699.36
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": [
+  {
+   "value": "Brookfield Mutual",
+   "why": "company name, public"
+  }
+ ]
+}

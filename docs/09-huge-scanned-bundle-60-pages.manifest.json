@@ -1,0 +1,107 @@
+{
+ "name": "09-huge-scanned-bundle-60-pages",
+ "kind": "scanned, image only, many pages",
+ "size": "huge (60 pages, scanned)",
+ "description": "Sixty scanned pages at 300 DPI. Tests OCR at scale, memory, and the time to burn image pages; a handful of pages hold personal data.",
+ "checks": [
+  "ocr_text",
+  "visual"
+ ],
+ "scanned": true,
+ "file": "09-huge-scanned-bundle-60-pages.pdf",
+ "bytes": 25591833,
+ "pages": 60,
+ "targets": [
+  {
+   "value": "Morgan Avery",
+   "category": "name",
+   "places": [
+    {
+     "page": 52,
+     "box": [
+      428.4,
+      613.33,
+      507.6,
+      624.33
+     ]
+    }
+   ]
+  },
+  {
+   "value": "(202) 555-0147",
+   "category": "phone",
+   "places": [
+    {
+     "page": 25,
+     "box": [
+      72.0,
+      598.48,
+      164.4,
+      609.48
+     ]
+    }
+   ]
+  },
+  {
+   "value": "078-05-1120",
+   "category": "ssn",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      408.6,
+      613.33,
+      481.2,
+      624.33
+     ]
+    }
+   ]
+  },
+  {
+   "value": "Priya Raman",
+   "category": "name",
+   "places": [
+    {
+     "page": 43,
+     "box": [
+      428.4,
+      613.33,
+      501.0,
+      624.33
+     ]
+    }
+   ]
+  },
+  {
+   "value": "(415) 555-0193",
+   "category": "phone",
+   "places": [
+    {
+     "page": 20,
+     "box": [
+      72.0,
+      598.48,
+      164.4,
+      609.48
+     ]
+    }
+   ]
+  },
+  {
+   "value": "219-09-9999",
+   "category": "ssn",
+   "places": [
+    {
+     "page": 7,
+     "box": [
+      408.6,
+      613.33,
+      481.2,
+      624.33
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": []
+}
