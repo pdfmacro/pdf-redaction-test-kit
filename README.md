@@ -63,6 +63,29 @@ A document passes only when every value is redacted, nothing in its "keep" list 
 the page count, page sizes and rotation are unchanged with no text page turned into an image.
 **COVERED ONLY** means a black box hides the value but the value is still in the file.
 
+## Results
+
+### PDFMacro (December 14, 2026)
+
+We ran our own tool through the kit first. Each document was opened in PDFMacro's Redact tool,
+Quick scan was run, the default selection was kept with no manual changes, and the file was
+exported.
+
+| Result | Documents |
+|---|---|
+| **Pass** | 11 of 12: 01–10 and 12 |
+| **Fail** | 11-small-hidden-places |
+
+On document 11, every target and every hidden value (comment, bookmark, attachment, XMP metadata,
+white text, text under an image) was removed. It fails because PDFMacro turned page 1 into an image
+to be safe, so that page's ordinary text is no longer selectable. The checker counts that as a
+failure, and we agree it should. On document 12, Quick scan selected nothing, which is correct.
+
+Full report: [published-results/pdfmacro-2026-12-14.md](published-results/pdfmacro-2026-12-14.md).
+
+Results for other tools are welcome as a pull request: add a file to `published-results/` with the
+tool's name, version, date and the settings you used.
+
 ## Checking the checker
 
 `scripts/reference_redact.py` (needs `pip install pymupdf`) makes two sets of results from the
