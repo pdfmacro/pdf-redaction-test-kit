@@ -1,7 +1,7 @@
-# Five ways a redacted PDF still leaks
+# Six ways a redacted PDF still leaks
 
 Most redaction failures aren't clever attacks. Someone opens the "redacted" file, selects the black
-box, copies, and pastes. These are the five places sensitive text most often survives, and the
+box, copies, and pastes. These are the six places sensitive text most often survives, and the
 document in this kit that tests each one.
 
 ## 1. A black box drawn over live text
@@ -47,9 +47,29 @@ image's own pixels and removes the OCR text. Tested by `04-small-scanned-letter`
 `09-huge-scanned-bundle-60-pages`; `check_redaction.py` checks that the image itself changed under
 each place.
 
+## 6. An earlier version still inside the file
+
+Many PDF editors save changes incrementally: the edit is appended to the end of the file and the old
+bytes stay where they were. Delete an account number, save, and the version with the number is still in
+the file. Opening the file at its first `%%EOF` (or with a tool that lists revisions) shows the old
+page. A redaction tool that saves incrementally, or that keeps the old revision when it rewrites the
+file, leaks this way. Tested by `13-small-earlier-revision`: the visible page no longer shows the account
+number or SSN, but the earlier revision does. `check_redaction.py` also checks every other document's
+output for earlier revisions that still hold a target.
+
 ## And the opposite failure: redacting too much
 
 A tool that blacks out every number that looks like a card, a phone or an SSN produces a
 document nobody can use. `12-small-negative-control` has part numbers, helplines and ISBNs that
 look like personal data and aren't; any redaction there is a false positive. Most documents also
 list values in their answer key that must stay.
+
+## What this kit does not test
+
+- **The length of what was removed.** A black box is as wide as the text it replaced, and in a
+  proportional font the widths of the words around it are fixed. With a guess at the content (a name
+  from a short list), box width alone can narrow it down. Some tools vary the box size to blur this;
+  the kit does not measure it.
+- **Images that were never marked.** A logo, a signature or a photo with personal data in it is only
+  checked if the answer key marks it.
+- **Other file formats.** Only PDF.

@@ -67,6 +67,23 @@ def stream_text(pdf):
     return raw + "\n" + lits
 
 
+def earlier_revisions_text(path):
+    """Decoded streams of every earlier revision still inside the file.
+
+    An incremental save appends a new revision and leaves the old bytes in place; a reader opened at an
+    earlier %%EOF shows the old pages. Each earlier revision is opened on its own and its streams read."""
+    data = open(path, "rb").read()
+    ends = [m.end() for m in re.finditer(rb"%%EOF", data)]
+    out = []
+    for end in ends[:-1] if len(ends) > 1 else []:
+        try:
+            with pikepdf.open(__import__("io").BytesIO(data[:end])) as old:
+                out.append(stream_text(old))
+        except Exception:
+            continue
+    return "\n".join(out)
+
+
 def dark_fraction(img, box, page_h, page_w, rot, scale):
     x0, y0, x1, y1 = box
     if rot == 90:
@@ -311,18 +328,30 @@ def check(man):
         except Exception:
             xmp = ""
         r["metadata_clean"] = all(v not in info and v not in xmp for v in meta_vals)
-    # hidden places (doc 11)
+    # earlier revisions kept by an incremental save (any document; doc 13 starts with one)
+    old_revs = "" if scanned else earlier_revisions_text(red)
+    if old_revs:
+        r["earlier_revisions_clean"] = not any(t["value"] in old_revs for t in man["targets"])
+    # hidden places (doc 11, doc 13)
     if "hidden" in man:
         h = man["hidden"]
         everything = T + "\n" + side + "\n" + streams
-        r["hidden"] = {
-            "white_text_gone": h["white_text"] not in everything,
-            "text_under_image_gone": h["text_under_image"] not in T and h["text_under_image"] not in streams,
-            "comment_gone": h["comment"] not in side,
-            "bookmark_gone": h["bookmark"] not in side,
-            "attachment_gone": h["attachment"] not in pr.attachments
-                               and not any(isinstance(o, pikepdf.Stream) and o.get("/Type") == "/EmbeddedFile" for o in pr.objects),
-        }
+        checks = {}
+        if "white_text" in h:
+            checks["white_text_gone"] = h["white_text"] not in everything
+        if "text_under_image" in h:
+            checks["text_under_image_gone"] = h["text_under_image"] not in T and h["text_under_image"] not in streams
+        if "comment" in h:
+            checks["comment_gone"] = h["comment"] not in side
+        if "bookmark" in h:
+            checks["bookmark_gone"] = h["bookmark"] not in side
+        if "attachment" in h:
+            checks["attachment_gone"] = (h["attachment"] not in pr.attachments
+                                         and not any(isinstance(o, pikepdf.Stream) and o.get("/Type") == "/EmbeddedFile" for o in pr.objects))
+        if "earlier_revision" in h:
+            raw = open(red, "rb").read().decode("latin-1")
+            checks["earlier_revision_gone"] = not any(v in everything or v in old_revs or v in raw for v in h["earlier_revision"])
+        r["hidden"] = checks
     # form fields (doc 03)
     if "form_fields" in man:
         r["form_fields_clean"] = all(f["value"] not in side and f["value"] not in streams for f in man["form_fields"])
@@ -331,7 +360,7 @@ def check(man):
     red_n = sum(1 for t in targets if t["result"] == "REDACTED")
     fp = [k["value"] for k in keep if not k["kept"]]
     fp += [f"{w} (x{n})" for w, n in list(r.get("words_removed_outside_targets", {}).items())[:20] if n and not any(w in k.lower() for k in fp)]
-    extra_fail = [k for k in ("metadata_clean", "form_fields_clean") if r.get(k) is False]
+    extra_fail = [k for k in ("metadata_clean", "form_fields_clean", "earlier_revisions_clean") if r.get(k) is False]
     if "links" in r and not (r["links"]["private_removed"] and r["links"]["public_kept"]):
         extra_fail.append("links")
     if "hidden" in r:

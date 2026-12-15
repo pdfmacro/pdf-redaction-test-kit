@@ -50,7 +50,7 @@ for f in sorted(os.listdir(DOCS)):
             for n in doc.embfile_names():
                 doc.embfile_del(n)
             hid = m.get("hidden")
-            if hid:  # white text and text under an image: remove the whole line
+            if hid and "white_text" in hid:  # white text and text under an image: remove the whole line
                 page = doc[0]
                 for s in (hid["white_text"], hid["text_under_image"]):
                     for r in page.search_for(s):

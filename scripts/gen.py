@@ -584,7 +584,49 @@ def doc12():
     d.save(checks=["false_positives"])
 
 
+# ───────────────────────── 13 earlier revision left inside the file ─────────────────────────
+def doc13():
+    """An edited file saved incrementally: the visible page no longer shows the account and SSN, but the
+    earlier revision, with both, is still in the file's bytes (an incremental update appends; it never
+    removes). Any PDF reader that opens the file at its first %%EOF shows the old page."""
+    import zlib
+    from pypdf import PdfWriter
+    from pypdf.generic import NameObject, StreamObject
+    p = PEOPLE[1]
+    d = Doc("13-small-earlier-revision", "an earlier revision kept by an incremental save", "small (1 page)",
+            description="A letter edited and saved incrementally. The current page shows the name and email; the "
+                        "account number and SSN were deleted in the edit, but the earlier revision, with both, is "
+                        "still inside the file. A good tool writes a clean file without the old revision.")
+    d.target(p["name"], "name")
+    d.target(p["email"], "email")
+    d.text(72, 720, "Ashby Community Clinic", "Helvetica-Bold", 14)
+    d.text(72, 690, f"Dear {p['name']},", "Helvetica", 11)
+    d.para(72, 660, f"We will send your statement to {p['email']}. Your account {p['acct']} and the SSN we hold, "
+                    f"{p['ssn']}, are on file.", 460)
+    d.text(72, 600, "Kind regards, Front desk", "Helvetica", 11)
+    d.footer()
+    d.c.save()
+    # the edit, saved incrementally: same page, the two values replaced
+    w = PdfWriter(io.BytesIO(open(d.path, "rb").read()), incremental=True)
+    page = w.pages[0]
+    old = page.get_contents().get_data()
+    new = old.replace(p["acct"].encode(), b"[removed]").replace(p["ssn"].encode(), b"[removed]")
+    assert new != old, "the values were not found in the content stream"
+    s = StreamObject()
+    s.set_data(new)
+    s = s.flate_encode()
+    page[NameObject("/Contents")] = w._add_object(s)
+    with open(d.path, "wb") as fh:
+        w.write(fh)
+    d.finish(hidden={"earlier_revision": [p["acct"], p["ssn"]]},
+             checks=["text_layer", "content_streams", "visual", "earlier_revision"])
+
+
 if __name__ == "__main__":
+    import sys
     os.makedirs(OUT, exist_ok=True)
-    for f in (doc01, doc02, doc03, doc04, doc05, doc06, doc07, doc08, doc09, doc10, doc11, doc12):
-        f()
+    docs = (doc01, doc02, doc03, doc04, doc05, doc06, doc07, doc08, doc09, doc10, doc11, doc12, doc13)
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    for f in docs:
+        if only is None or f.__name__ == "doc" + only:
+            f()

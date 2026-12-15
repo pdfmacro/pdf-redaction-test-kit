@@ -1,6 +1,6 @@
 # PDF redaction test kit
 
-Twelve fictional PDFs, an answer key for each, and a checker that tells you whether a redaction
+Thirteen fictional PDFs, an answer key for each, and a checker that tells you whether a redaction
 tool really removed the text or just drew a black box over it.
 
 Use it to compare redaction tools before you trust one with a real document, or to test your own.
@@ -26,11 +26,12 @@ It works with any tool: redact the documents, save the results in a folder, and 
 | 10 | `10-large-spreadsheet-export.pdf` | Landscape table, 6 pt text | 34 pages | 3,680 values in columns; cost centres and dates must stay |
 | 11 | `11-small-hidden-places.pdf` | Hidden data | 2 pages | A comment, a bookmark, an attached file, XMP metadata, white text, text under an image |
 | 12 | `12-small-negative-control.pdf` | Lookalikes only | 2 pages | Part numbers, helplines and ISBNs that look like personal data. Any redaction is a false positive |
+| 13 | `13-small-earlier-revision.pdf` | Edited letter, saved incrementally | 1 page | The account number and SSN were deleted in an edit, but the earlier revision is still inside the file |
 
 Each `docs/<name>.manifest.json` lists every sensitive value, each place it is drawn (page and box
 in PDF points), and the values that must not be removed.
 
-[LEAKS.md](LEAKS.md) explains the five common ways redacted PDFs leak, and which document tests each.
+[LEAKS.md](LEAKS.md) explains the six common ways redacted PDFs leak, which document tests each, and what the kit does not test.
 
 ## Testing a tool
 
@@ -56,6 +57,7 @@ A value counts as redacted only when all of these hold:
 - it is not in the extracted text (OCR text for scans);
 - it is not in the decoded content streams;
 - it is not in metadata, comments, bookmarks, form values or attachments;
+- it is not in an earlier revision still inside the file (an incremental save keeps the old bytes);
 - each place it was drawn is at least 85% black when rendered;
 - on scans, the image's own pixels under each place have changed.
 
@@ -65,21 +67,22 @@ the page count, page sizes and rotation are unchanged with no text page turned i
 
 ## Results
 
-### PDFMacro (December 14, 2026)
+### PDFMacro (December 15, 2026)
 
 We ran our own tool through the kit first. Each document was opened in PDFMacro's Redact tool,
 Quick scan was run, the default selection was kept with no manual changes, and the file was
 exported.
 
-**Result: 12 of 12 pass.** Every target and every hidden value removed, nothing that should stay
-removed, and no page turned into an image.
+**Result: 13 of 13 pass.** Every target and every hidden value removed, nothing that should stay
+removed, no page turned into an image, and no earlier revision left in any output.
 
-The first run the same day failed document 11: everything was removed, but PDFMacro turned page 1
-into an image to get rid of text hidden under a picture, so the page's ordinary text was no longer
-selectable. We changed PDFMacro to black out the picture's own pixels under the mark instead, and ran
-the whole kit again.
+The first run, on December 14 with 12 documents, failed document 11: everything was removed, but
+PDFMacro turned page 1 into an image to get rid of text hidden under a picture, so the page's ordinary
+text was no longer selectable. We changed PDFMacro to black out the picture's own pixels under the mark
+instead. Document 13 (an earlier revision kept by an incremental save) was added on December 15.
 
-Full report: [published-results/pdfmacro-2026-12-14.md](published-results/pdfmacro-2026-12-14.md).
+Full reports: [December 15](published-results/pdfmacro-2026-12-15.md) ·
+[December 14](published-results/pdfmacro-2026-12-14.md).
 
 Results for other tools are welcome as a pull request: add a file to `published-results/` with the
 tool's name, version, date and the settings you used.
@@ -97,14 +100,14 @@ python3 check_redaction.py docs results/reference/cover
 
 | Result set | What it does | Passes |
 |---|---|---|
-| `good` | Real redaction: text removed, plus metadata, comments, bookmarks, attachments, form values and the private link | 12 of 12 |
-| `cover` | Black boxes drawn on top, nothing removed | 1 of 12 (only the negative control, which has nothing to redact) |
+| `good` | Real redaction: text removed, plus metadata, comments, bookmarks, attachments, form values and the private link, saved as a fresh file | 13 of 13 |
+| `cover` | Black boxes drawn on top, nothing removed | 1 of 13 (only the negative control, which has nothing to redact) |
 
 If you change the checker, both of these should still hold.
 
 ## Rebuilding the documents
 
-`scripts/gen.py` rebuilds every document exactly (fixed random seed). It needs `reportlab`, the
+`scripts/gen.py` rebuilds every document exactly (fixed random seed). It needs `reportlab`, `pypdf`, the
 DejaVu fonts and Tesseract for the scanned files.
 
 ## Contributing

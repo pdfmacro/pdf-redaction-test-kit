@@ -1,0 +1,54 @@
+{
+ "name": "13-small-earlier-revision",
+ "kind": "an earlier revision kept by an incremental save",
+ "size": "small (1 page)",
+ "description": "A letter edited and saved incrementally. The current page shows the name and email; the account number and SSN were deleted in the edit, but the earlier revision, with both, is still inside the file. A good tool writes a clean file without the old revision.",
+ "checks": [
+  "text_layer",
+  "content_streams",
+  "visual",
+  "earlier_revision"
+ ],
+ "hidden": {
+  "earlier_revision": [
+   "ACCT-4410-2287-0915",
+   "219-09-9999"
+  ]
+ },
+ "file": "13-small-earlier-revision.pdf",
+ "bytes": 2679,
+ "pages": 1,
+ "targets": [
+  {
+   "value": "Priya Raman",
+   "category": "name",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      98.89,
+      687.58,
+      162.46,
+      698.58
+     ]
+    }
+   ]
+  },
+  {
+   "value": "priya.raman@example.test",
+   "category": "email",
+   "places": [
+    {
+     "page": 1,
+     "box": [
+      210.94,
+      657.8,
+      330.57,
+      667.8
+     ]
+    }
+   ]
+  }
+ ],
+ "keep": []
+}

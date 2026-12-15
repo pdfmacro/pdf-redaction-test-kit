@@ -4,3 +4,4 @@ Pillow>=10
 pymupdf>=1.24
 # only for gen.py
 reportlab>=4
+pypdf>=5
